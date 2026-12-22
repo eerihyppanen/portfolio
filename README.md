@@ -30,10 +30,10 @@ npm run preview   # Serve the production build
 - `src/projects.ts`: descriptions, contributions, topic assignments, technologies, screenshot captions, and external links.
 - `src/App.tsx`: introduction, skills, contact links, and reusable components.
 - `src/styles.css`: colors, typography, and responsive layouts.
-- `public/images/`: self-hosted project captures. [Image provenance](docs/content-sources.md) records where each came from.
+- `public/images/`: self-hosted project captures in WebP. [Image provenance](docs/content-sources.md) records where each came from.
 - `public/social-card.png`: the 1200 × 630 link preview image (`og:image` in `index.html`), a capture of the site's introduction. When it changes, save it under a new file name and update `index.html`, because LinkedIn and other sites cache the old image by its URL.
 
-The nine projects, strongest first, are LUT Lunch MCP, Chores, Guildhaven, Still, Distributed Chat, Money Left Over (which has a live demo), Campus Food (live website), Training Log, and Discord Bot. Smaller coursework (Statistics Portal, Forum, and operating systems work in C) is listed as text under the grid, on the All work view only. Chores, Guildhaven, and Training Log link to public showcase pages because their source is private. Campus Food's private repository is not exposed.
+The eight project cards, strongest first, are LUT Lunch MCP, Chores, Guildhaven, Still, Training Log, Money Left Over (which has a live demo), Campus Food (live website), and Distributed Chat. Discord Bot and smaller coursework (Statistics Portal, Forum, and operating systems work in C) are listed as text under the grid. Discord Bot also shows under its topic filters; the coursework shows on All work only. Chores, Guildhaven, and Training Log link to public showcase pages because their source is private. Campus Food's private repository is not exposed.
 
 Projects with `mobile: true` show their phone screenshots side by side; others show one screenshot in a browser frame.
 
@@ -49,9 +49,9 @@ The workflow in `.github/workflows/deploy.yml` builds and deploys every push to 
 
 - Training Log uses the author's original Android screenshots.
 - Campus Food uses a capture of the live public website.
-- Forum shows the original registration screen served locally, without a connected database.
-- Discord Bot uses a labeled capture of its actual reminder command source. A runtime Discord screenshot can replace it later.
-- Statistics Portal shows its original interface/manual. Its upstream data endpoints failed during capture, so this is clearly noted in the card and preview. The original project has not been changed.
+- Distributed Chat shows only the login screen, captured locally without a database.
+- LUT Lunch MCP shows its README. A screenshot of an assistant using the connector can replace it later.
+- Discord Bot, Statistics Portal, and Forum are listed as text, without images.
 
 ## Original implementation and dependencies
 

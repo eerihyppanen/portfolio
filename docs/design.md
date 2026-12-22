@@ -12,10 +12,9 @@ An original interface, using the old portfolio only as a source of personal fact
     topic filters
     LUT Lunch MCP              Chores
     Guildhaven                 Still
-    Distributed Chat           Money Left Over
-    Campus Food                Training Log
-    Discord Bot
-    coursework list (All work only)
+    Training Log               Money Left Over
+    Campus Food                Distributed Chat
+    smaller projects and coursework (text list)
     about / capabilities
     contact
 

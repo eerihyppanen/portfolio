@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { coursework, projects, topics } from './projects'
+import { projects, smallProjects, topics } from './projects'
 import type { Project, Topic } from './projects'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}images/${name}`
@@ -85,6 +85,8 @@ export default function App() {
   }
 
   const visible = projects.filter(project => topic === 'All work' || project.topics.includes(topic))
+  const visibleSmall = smallProjects.filter(item => topic === 'All work' || item.topics?.includes(topic))
+  const count = visible.length + visibleSmall.length
   return <>
     <a className="skip-link" href="#work">Skip to projects</a>
     <header className="site-header wrap">
@@ -108,9 +110,9 @@ export default function App() {
       </section>
       <section className="work-section wrap" id="work" aria-labelledby="work-heading">
         <div className="section-heading"><div><h2 id="work-heading">Projects</h2><p>Personal projects and university coursework.</p></div></div>
-        <div className="filter-row"><div className="filters" role="group" aria-label="Filter projects by topic">{topics.map(item => <button key={item} aria-pressed={topic === item} onClick={() => selectTopic(item)}>{item}</button>)}</div><p className="result-count" role="status" aria-live="polite">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</p></div>
+        <div className="filter-row"><div className="filters" role="group" aria-label="Filter projects by topic">{topics.map(item => <button key={item} aria-pressed={topic === item} onClick={() => selectTopic(item)}>{item}</button>)}</div><p className="result-count" role="status" aria-live="polite">{count} {count === 1 ? 'project' : 'projects'}</p></div>
         <div className="project-grid">{visible.map(project => <ProjectCard key={project.id} project={project} onPreview={setPreview} />)}</div>
-        {topic === 'All work' && <div className="coursework"><h3>Coursework</h3><ul>{coursework.map(item => <li key={item.title}><div><strong>{item.title}</strong><p>{item.description}</p></div><div className="coursework-links">{item.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalIcon /><span className="sr-only"> for {item.title} (opens in a new tab)</span></a>)}</div></li>)}</ul></div>}
+        {visibleSmall.length > 0 && <div className="small-projects"><h3>Smaller projects and coursework</h3><ul>{visibleSmall.map(item => <li key={item.title}><div><div className="small-title"><strong>{item.title}</strong><span className={item.label === 'AI-assisted' ? 'ai-label' : 'small-label'}>{item.label}</span></div><p>{item.description}</p></div><div className="small-links">{item.links.map(link => <a key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label}<ExternalIcon /><span className="sr-only"> for {item.title} (opens in a new tab)</span></a>)}</div></li>)}</ul></div>}
       </section>
       <section className="about-section" id="about" aria-labelledby="about-heading"><div className="wrap about-layout">
         <div className="about-title"><h2 id="about-heading">About me</h2></div>
