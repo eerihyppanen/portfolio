@@ -20,9 +20,12 @@ export type Project = {
   note?: string
 }
 
-export type Coursework = {
+// Listed as text under the grid. Without topics, an entry shows on All work only.
+export type SmallProject = {
   title: string
+  label: 'AI-assisted' | 'Coursework'
   description: string
+  topics?: Topic[]
   links: { label: string; url: string }[]
 }
 
@@ -40,7 +43,7 @@ export const projects: Project[] = [
     ],
     topics: ['AI-assisted', 'Bots & APIs', 'Data'],
     stack: ['TypeScript', 'MCP SDK', 'Cloudflare Workers'],
-    screenshots: [{ src: 'lut-lunch-mcp.png', alt: 'LUT Lunch MCP README with an example conversation where Claude answers a question about vegan lunch options' }],
+    screenshots: [{ src: 'lut-lunch-mcp.webp', alt: 'LUT Lunch MCP README with an example conversation where Claude answers a question about vegan lunch options' }],
     caption: 'README preview · example conversation',
     links: [
       { label: 'View source', url: 'https://github.com/eerihyppanen/lut-lunch-mcp' },
@@ -62,8 +65,8 @@ export const projects: Project[] = [
     topics: ['Mobile', 'AI-assisted'],
     stack: ['React Native (Expo)', 'TypeScript', 'Supabase'],
     screenshots: [
-      { src: 'chores-templates.jpg', alt: 'Chores “Add a chore” screen with common chores such as vacuuming every week and descaling the kettle every month' },
-      { src: 'chores-settings.jpg', alt: 'Chores settings with reminders and a shared household with options to invite someone or join a household' },
+      { src: 'chores-templates.webp', alt: 'Chores “Add a chore” screen with common chores such as vacuuming every week and descaling the kettle every month' },
+      { src: 'chores-settings.webp', alt: 'Chores settings with reminders and a shared household with options to invite someone or join a household' },
     ],
     mobile: true,
     caption: 'Screenshots from an Android phone',
@@ -83,7 +86,7 @@ export const projects: Project[] = [
     ],
     topics: ['AI-assisted'],
     stack: ['TypeScript', 'Phaser 3', 'Electron'],
-    screenshots: [{ src: 'guildhaven-town.png', alt: 'Guildhaven town at midday: pixel-art inns, a blacksmith, an alchemist, heroes walking the paths, and the build menu along the bottom' }],
+    screenshots: [{ src: 'guildhaven-town.webp', alt: 'Guildhaven town at midday: pixel-art inns, a blacksmith, an alchemist, heroes walking the paths, and the build menu along the bottom' }],
     caption: 'In-game screenshot · the town at midday',
     links: [{ label: 'Project page', url: 'https://github.com/eerihyppanen/guildhaven-showcase' }],
     note: 'In a closed play test. Source available on request.',
@@ -97,13 +100,13 @@ export const projects: Project[] = [
     details: [
       'All data stays on the phone in SQLite. The Android app has no internet permission at all.',
       'Schedule changes apply from the day they’re made, so earlier history keeps the schedule it had. Weekly goals and pauses are handled in streaks and reminders.',
-      'A small Kotlin module schedules repeating Android reminders that keep working while the app is closed. 106 automated tests, with calendar tests run in four time zones.',
+      'A small Kotlin module schedules repeating Android reminders that keep working while the app is closed. 116 automated tests, with calendar and reminder tests run in four time zones.',
     ],
     topics: ['Mobile', 'AI-assisted'],
     stack: ['React Native (Expo)', 'TypeScript', 'SQLite'],
     screenshots: [
-      { src: 'still-today.png', alt: 'Still Today screen with a morning walk, a weekly strength goal, and completed check-ins' },
-      { src: 'still-insights.png', alt: 'Still weekly recap with scheduled check-ins, strength training progress, and the most consistent habit' },
+      { src: 'still-today.webp', alt: 'Still Today screen with a morning walk, a weekly strength goal, and completed check-ins' },
+      { src: 'still-insights.webp', alt: 'Still weekly recap with scheduled check-ins, strength training progress, and the most consistent habit' },
     ],
     mobile: true,
     caption: 'Android screenshots with sample habits',
@@ -113,22 +116,26 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'distributed-chat',
-    title: 'Distributed Chat',
-    category: 'Distributed system',
-    description: 'A chat app split into four services: a REST API, a real-time message server, a service that tracks who is online, and a React client.',
-    contribution: 'A university course project. I built all four services and the React client in TypeScript.',
+    id: 'training-log',
+    title: 'Training Log',
+    category: 'Android app',
+    description: 'An Android workout journal for logging sets during training and seeing how performance changes across sessions, with progress charts, goals, and reusable templates.',
+    contribution: 'A personal project I built with AI assistance. The 2.0 milestone focused on reliable everyday logging: unfinished workouts survive a restart, saved workouts can be edited, and data can be backed up.',
     details: [
-      'The API handles registration, JWT login, channels, and message history, with MongoDB for storage.',
-      'A Socket.IO server delivers messages instantly and tells the presence service when users come and go.',
-      'Users can chat in channels or send direct messages. Each service has its own health check, and one command starts them all.',
+      'Kotlin, Jetpack Compose, and Material 3, with a ViewModel per feature and a shared read model that works out the analytics once for every screen.',
+      'Room stores everything on the phone, with tested migrations that keep saved records. JSON backup and restore merges missing records, and CSV export works for spreadsheets.',
+      'Charts for estimated one-rep max, weight, volume, and timed exercises, plus goals with deadlines and milestones. 216 local tests passed for the 2.0 milestone.',
     ],
-    topics: ['Web', 'Bots & APIs'],
-    stack: ['TypeScript', 'Socket.IO', 'MongoDB'],
-    screenshots: [{ src: 'distributed-chat.png', alt: 'Distributed Chat login screen running locally' }],
-    caption: 'Login screen · local preview',
-    links: [{ label: 'View source', url: 'https://github.com/eerihyppanen/Distributed_Project' }],
-    note: 'University course project.',
+    topics: ['Mobile', 'AI-assisted', 'Data'],
+    stack: ['Kotlin', 'Jetpack Compose', 'Room'],
+    screenshots: [
+      { src: 'training-analytics.webp', alt: 'Training Log analytics overview with workout totals, personal records, and recent activity' },
+      { src: 'training-progress.webp', alt: 'Training Log Bench Press records and a strength progression chart' },
+    ],
+    mobile: true,
+    caption: 'Pixel 7 emulator with sample training data',
+    links: [{ label: 'Project page', url: 'https://github.com/eerihyppanen/TrainingAppReadme' }],
+    note: 'Documentation is public. Source available on request.',
   },
   {
     id: 'money-left-over',
@@ -144,8 +151,8 @@ export const projects: Project[] = [
     topics: ['Web', 'AI-assisted', 'Data'],
     stack: ['React', 'TypeScript', 'IndexedDB'],
     screenshots: [
-      { src: 'money-overview.png', alt: 'Money Left Over overview: what is left over this month, with a bar split into spent, still due, and left over' },
-      { src: 'money-upcoming.png', alt: 'Money Left Over in dark mode: payments due in the next 30 days, with dates, categories, and amounts' },
+      { src: 'money-overview.webp', alt: 'Money Left Over overview: what is left over this month, with a bar split into spent, still due, and left over' },
+      { src: 'money-upcoming.webp', alt: 'Money Left Over in dark mode: payments due in the next 30 days, with dates, categories, and amounts' },
     ],
     mobile: true,
     caption: 'Screenshots with sample data',
@@ -167,64 +174,53 @@ export const projects: Project[] = [
     ],
     topics: ['Web', 'AI-assisted'],
     stack: ['Next.js', 'React', 'Vercel'],
-    screenshots: [{ src: 'campus-food.png', alt: 'Campus Food live website showing campus restaurant lunch menus' }],
+    screenshots: [{ src: 'campus-food.webp', alt: 'Campus Food live website showing campus restaurant lunch menus' }],
     caption: 'Live website · October 2026',
     links: [{ label: 'Visit website', url: 'https://campus-food-sigma.vercel.app/' }],
   },
   {
-    id: 'training-log',
-    title: 'Training Log',
-    category: 'Android app',
-    description: 'An Android workout journal for logging sets during training and seeing how performance changes across sessions, with progress charts, goals, and reusable templates.',
-    contribution: 'A personal project I built with AI assistance. The 2.0 milestone focused on reliable everyday logging: unfinished workouts survive a restart, saved workouts can be edited, and data can be backed up.',
+    id: 'distributed-chat',
+    title: 'Distributed Chat',
+    category: 'Distributed system',
+    description: 'A chat app with three backend services (a REST API, a real-time message server, and one that tracks who is online) and a React client.',
+    contribution: 'A university course project. I built the three backend services and the React client in TypeScript.',
     details: [
-      'Kotlin, Jetpack Compose, and Material 3, with a ViewModel per feature and a shared read model that works out the analytics once for every screen.',
-      'Room stores everything on the phone, with tested migrations that keep saved records. JSON backup and restore merges missing records, and CSV export works for spreadsheets.',
-      'Charts for estimated one-rep max, weight, volume, and timed exercises, plus goals with deadlines and milestones. 216 local tests passed for the 2.0 milestone.',
+      'The API handles registration, JWT login, channels, and message history, with MongoDB for storage.',
+      'A Socket.IO server delivers messages instantly and tells the presence service when users come and go.',
+      'Users can chat in channels or send direct messages. Each service has its own health check, and one command starts them all.',
     ],
-    topics: ['Mobile', 'AI-assisted', 'Data'],
-    stack: ['Kotlin', 'Jetpack Compose', 'Room'],
-    screenshots: [
-      { src: 'training-analytics.png', alt: 'Training Log analytics overview with workout totals, personal records, and recent activity' },
-      { src: 'training-progress.png', alt: 'Training Log Bench Press records and a strength progression chart' },
-    ],
-    mobile: true,
-    caption: 'Pixel 7 emulator with sample training data',
-    links: [{ label: 'Project page', url: 'https://github.com/eerihyppanen/TrainingAppReadme' }],
-    note: 'Documentation is public. Source available on request.',
-  },
-  {
-    id: 'discord-bot',
-    title: 'Discord Bot',
-    category: 'Discord bot',
-    description: 'A bot for a Discord server. It sends reminders, shows game stats and leaderboards, and has an AI chat command.',
-    contribution: 'I started from a simple welcome bot and, with AI assistance, added reminders, game and AI integrations, saved data, and tests.',
-    details: [
-      'Slash commands connect Discord to game statistics and Groq-powered AI chat.',
-      'Saved reminders resume after a restart, with fallback delivery and retries.',
-      'Queued JSON writes, graceful shutdown, and regression tests support reliable operation.',
-    ],
-    topics: ['Bots & APIs', 'AI-assisted'],
-    stack: ['JavaScript', 'Node.js', 'Discord.js'],
-    screenshots: [{ src: 'discord-source.png', alt: 'Discord Bot reminder command source on GitHub' }],
-    caption: 'Source preview · reminder command',
-    links: [{ label: 'View source', url: 'https://github.com/eerihyppanen/discordBot' }],
+    topics: ['Web', 'Bots & APIs'],
+    stack: ['TypeScript', 'Socket.IO', 'MongoDB'],
+    screenshots: [{ src: 'distributed-chat.webp', alt: 'Distributed Chat login screen running locally' }],
+    caption: 'Login screen · local preview',
+    links: [{ label: 'View source', url: 'https://github.com/eerihyppanen/Distributed_Project' }],
+    note: 'University course project.',
   },
 ]
 
-export const coursework: Coursework[] = [
+export const smallProjects: SmallProject[] = [
+  {
+    title: 'Discord Bot',
+    label: 'AI-assisted',
+    description: 'Reminders that survive a restart, game stats and leaderboards, and an AI chat command. JavaScript, Node.js, and Discord.js.',
+    topics: ['Bots & APIs', 'AI-assisted'],
+    links: [{ label: 'Source', url: 'https://github.com/eerihyppanen/discordBot' }],
+  },
   {
     title: 'Statistics Portal',
+    label: 'Coursework',
     description: 'Public statistics about Finnish municipalities on a map and in charts. JavaScript, Leaflet, and Frappe Charts.',
     links: [{ label: 'Source', url: 'https://github.com/eerihyppanen/ProjectWorkWeb' }],
   },
   {
     title: 'Forum',
+    label: 'Coursework',
     description: 'A discussion forum with accounts, JWT login, and admin permissions. TypeScript, Express, and MongoDB.',
     links: [{ label: 'Source', url: 'https://github.com/eerihyppanen/RedditExercise' }],
   },
   {
     title: 'Operating systems in C',
+    label: 'Coursework',
     description: 'A new system call for the xv6 teaching operating system, and Unix tools: reverse, cat, grep, and run-length compression.',
     links: [
       { label: 'xv6', url: 'https://github.com/eerihyppanen/CT30A3370Project4' },
